@@ -1,0 +1,8 @@
+<ul class="error-messages" *ngIf="errors">
+  <div *ngFor="let entry of errorEntries">
+    <li *ngFor="let error of entry.errors">
+      {{ entry.field }} {{ error }}
+    </li>
+  </div>
+</ul>
+

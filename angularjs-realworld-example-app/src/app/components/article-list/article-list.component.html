@@ -1,0 +1,20 @@
+<app-article-preview
+  *ngFor="let article of list"
+  [article]="article">
+</app-article-preview>
+
+<div class="article-preview" *ngIf="loading">
+  Loading articles...
+</div>
+
+<div class="article-preview" *ngIf="!loading && list.length === 0">
+  No articles are here... yet.
+</div>
+
+<app-list-pagination
+  *ngIf="totalPages > 1"
+  [totalPages]="totalPages"
+  [currentPage]="currentPage"
+  (pageChange)="setPageTo($event)">
+</app-list-pagination>
+
